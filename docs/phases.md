@@ -38,12 +38,14 @@ Tick items as they are finished. Move to the next phase only when the current on
 
 ## Phase 4: Testing and QA (Weeks 8-9)
 
-- [ ] Unit and integration tests (80% coverage on verification engine and ledger)
-- [ ] API tests
-- [ ] Security tests: tampering, cloning, replay
-- [ ] User acceptance testing
-- [ ] Performance and load tests (100 scans/s, verify under 2 s)
-- [ ] Bug fixes and optimization
+QA document: [docs/qa/TraceGuard_Phase4_QA_Documentation.pdf](qa/TraceGuard_Phase4_QA_Documentation.pdf) (scripts in [qa/](../qa)).
+
+- [x] Unit and integration tests (80% coverage on verification engine and ledger): verify 100%, ledger 91.4%, backend 86.3%, frontend 77.0%
+- [x] API tests (MockMvc suites plus live checks in `qa/api-checks.js`)
+- [x] Security tests: tampering, cloning, replay, access control, rate limit
+- [ ] User acceptance testing (team walkthrough only; no sessions with outside users yet)
+- [x] Performance and load tests (398 scans/s and verification p95 55 ms, measured locally)
+- [ ] Bug fixes and optimization (open: D-01 mobile Alerts table, D-02 401 instead of 403, D-03 TLS, D-07, D-08)
 
 ## Phase 5: Deployment and Documentation (Week 10)
 

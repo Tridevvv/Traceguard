@@ -1,0 +1,88 @@
+{
+  "setup": {
+    "productId": 2,
+    "batchId": 3,
+    "tags": 400
+  },
+  "throughput": {
+    "scans": 1200,
+    "errors": 0,
+    "seconds": 3.02,
+    "scansPerSecond": 397.8,
+    "p50ms": 48.2,
+    "p95ms": 140.6,
+    "maxms": 395.9,
+    "concurrency": 25
+  },
+  "verifyTime": {
+    "calls": 200,
+    "p50ms": 23,
+    "p95ms": 55.2,
+    "maxms": 62.1,
+    "verdicts": {
+      "AUTHENTIC": 200
+    },
+    "concurrency": 10
+  },
+  "security": {
+    "tampering": {
+      "verdict": "COUNTERFEIT",
+      "reasons": [
+        "HASH_MISMATCH",
+        "SIGNATURE_INVALID",
+        "ROUTE_DEVIATION"
+      ]
+    },
+    "cloning": {
+      "verdict": "COUNTERFEIT",
+      "reasons": [
+        "ROUTE_DEVIATION",
+        "DUPLICATE_PRESENCE"
+      ]
+    },
+    "impossibleTravel": {
+      "verdict": "COUNTERFEIT",
+      "reasons": [
+        "IMPOSSIBLE_TRAVEL"
+      ]
+    },
+    "unregistered": {
+      "verdict": "COUNTERFEIT",
+      "reasons": [
+        "UNREGISTERED_TAG"
+      ]
+    },
+    "genuine": {
+      "verdict": "AUTHENTIC",
+      "reasons": []
+    },
+    "replay": {
+      "first": 201,
+      "replayed": 409,
+      "message": "Replayed scan: nonce already used for this tag"
+    },
+    "noToken": 401,
+    "badToken": 401,
+    "retailerCreatesOrg": 401,
+    "retailerReadsAlerts": 401,
+    "wrongPassword": 401,
+    "updateEventApi": 401,
+    "deleteEventApi": 401,
+    "rateLimit": {
+      "ok": 60,
+      "limited": 10,
+      "firstLimitedAt": 61
+    },
+    "reports": {
+      "pdf": [
+        200,
+        "application/pdf"
+      ],
+      "csv": [
+        200,
+        "text/csv;charset=UTF-8"
+      ],
+      "mfrAudit": 401
+    }
+  }
+}
