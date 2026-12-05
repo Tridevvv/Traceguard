@@ -1,0 +1,12 @@
+{
+  "name": "traceguard-qa",
+  "private": true,
+  "description": "Phase 4 system checks run against the running TraceGuard app",
+  "scripts": {
+    "api": "node api-checks.js",
+    "e2e": "node e2e-checks.js"
+  },
+  "devDependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}
