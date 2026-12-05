@@ -33,3 +33,6 @@ keystore/
 # Local Python and Olist replay input
 __pycache__/
 olist_orders_dataset.csv
+
+# Phase 4 QA script output
+qa/results/
