@@ -173,6 +173,7 @@ For a dataset-backed demo or a full Docker Compose run, see the [Olist replay an
   - report exports
   - the public rate limit
 - **Coverage:** backend 86% of lines overall (JaCoCo), with 100% on the verification engine, 98% on anomaly detection and 91% on the ledger, which meets NFR-6. Frontend 77% of lines (Vitest v8).
+- **Phase 4 QA:** system tests against the running app (load, live security scenarios, end-to-end browser workflows, mobile layout) are in [`qa/`](qa), and the full QA document with every test case, defect and coverage report is [docs/qa/TraceGuard_Phase4_QA_Documentation.pdf](docs/qa/TraceGuard_Phase4_QA_Documentation.pdf).
 - **CI:** all suites run in GitHub Actions on every pull request and every push to `main`, and the backend coverage report is uploaded as a build artifact.
 
 ```bash
