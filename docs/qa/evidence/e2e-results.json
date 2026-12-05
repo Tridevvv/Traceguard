@@ -1,0 +1,87 @@
+{
+  "e2e": {
+    "S-01 consumer check from home page (no login)": {
+      "pass": true,
+      "observed": "COUNTERFEIT, DUPLICATE_PRESENCE shown, journey listed, URL /check/TG-DEMO-CLONED",
+      "ms": 3039
+    },
+    "S-02 wrong password is refused": {
+      "pass": true,
+      "observed": "stayed on /login; message: Invalid email or password.",
+      "ms": 3435
+    },
+    "S-03 admin sees the role menu after sign-in": {
+      "pass": true,
+      "observed": "all 7 menu items present",
+      "ms": 3816
+    },
+    "S-04 staff verify of tampered tag shows hash timeline": {
+      "pass": true,
+      "observed": "COUNTERFEIT, HASH_MISMATCH and ledger timeline with hashes shown",
+      "ms": 1946
+    },
+    "S-05 alerts center lists and resolves an alert": {
+      "pass": true,
+      "observed": "13 open alerts, one resolved: 12 open, 2 in Resolved tab",
+      "ms": 5002
+    },
+    "S-06 analytics dashboard renders all charts": {
+      "pass": true,
+      "observed": "4 charts rendered: Verdict distribution, Scan volume, Alerts by reason, Checkpoint activity",
+      "ms": 2141
+    },
+    "S-07 reports page downloads an audit PDF": {
+      "pass": true,
+      "observed": "HTTP 200 application/pdf; page shows \"Downloaded traceguard-actions-2026-11-06_2026-12-05.pdf\"",
+      "ms": 2342
+    },
+    "S-08 manufacturer creates product, batch, tags and QR labels": {
+      "pass": true,
+      "observed": "5 tags issued (e.g. TG-D0901F68745D); QR labels page shows 5 codes",
+      "ms": 9519
+    },
+    "S-09 scan console scans in two cities seconds apart are flagged": {
+      "pass": true,
+      "observed": "2 scans saved through the UI; verdict COUNTERFEIT (DUPLICATE_PRESENCE)",
+      "ms": 7818
+    }
+  },
+  "mobile": {
+    "home": {
+      "docWidth": 375,
+      "viewport": 375,
+      "overflow": false
+    },
+    "check": {
+      "docWidth": 375,
+      "viewport": 375,
+      "overflow": false
+    },
+    "login": {
+      "docWidth": 375,
+      "viewport": 375,
+      "overflow": false
+    },
+    "verify": {
+      "docWidth": 375,
+      "viewport": 375,
+      "overflow": false
+    },
+    "alerts": {
+      "docWidth": 981,
+      "viewport": 981,
+      "overflow": false
+    },
+    "analytics": {
+      "docWidth": 375,
+      "viewport": 375,
+      "overflow": false
+    },
+    "reports": {
+      "docWidth": 375,
+      "viewport": 375,
+      "overflow": false
+    }
+  },
+  "browser": "Chrome/158.0.8127.88"
+}
