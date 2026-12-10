@@ -11,6 +11,17 @@ TraceGuard is a web application that tracks products from manufacturer to consum
 | Tridev Prabhu | [@Tridevvv](https://github.com/Tridevvv) | Backend (Spring Boot API, ledger, verification engine, analytics and reports), admin and scan UI, CI and testing |
 | Sanjay Gokulakrishanan | [@sanjusanjay23](https://github.com/sanjusanjay23) | Frontend (verification page, alerts center, analytics dashboard, consumer page and QR labels, report downloads), Phase 1 SRS document |
 
+## Final Submission (Phase 5)
+
+| Item | Link |
+|---|---|
+| Final release | [v1.0.0](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) (tag `v1.0.0` on `main`) |
+| Presentation slides | [docs/presentation/TraceGuard_Phase5_Final_Demo.pdf](docs/presentation/TraceGuard_Phase5_Final_Demo.pdf) |
+| Backup demo video | `TraceGuard_Demo.mp4`, attached to the [v1.0.0 release](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) |
+| Live application | Not hosted. The app runs locally with the two commands in [Setup and Run](#setup-and-run), or with Docker Compose as described in the [deployment guide](docs/olist-replay.md). |
+
+The live demo follows the [primary use case](#setup-and-run) below: a consumer checks a cloned tag, a manufacturer issues and scans a new tag, and the verification page shows AUTHENTIC, SUSPECT and COUNTERFEIT verdicts, followed by alerts, analytics and reports.
+
 ## Repository Structure
 
 The layout follows the architecture in our Phase 1 design ([docs/architecture.md](docs/architecture.md)). The React frontend and the Spring Boot API are separate deployable units. The backend is organized by feature, and inside each feature the layers are kept apart: a **controller** handles HTTP only (validation, mapping to response records), a **service** holds the business rules, and a **repository** does data access. NIST SP 800-183 roles map to modules as follows: `reader` is the sensor, `ledger`, `crypto` and the database are the external utility, and `verify` and `anomaly` are the decision trigger.
@@ -120,7 +131,7 @@ For a dataset-backed demo or a full Docker Compose run, see the [Olist replay an
 | The verification engine became a set of pluggable `VerificationCheck` rules, and alerts and verification history became listeners of a `VerdictIssued` event. | The Phase 1 design had one verification service that did everything. As the number of checks grew to six, that class needed edits for every new rule and depended on the alert and analytics modules. Splitting it keeps each rule small and testable on its own, and removes the coupling. |
 | The Redis cache from the architecture diagram is not used. The public endpoint's rate limit is an in-memory fixed window (60 requests per minute per IP). | Verification of a tag reads only that tag's events and runs well under the 2-second target without a cache. A single-instance demo does not need a shared rate-limit store. Redis stays in `docker-compose.yml` in case we deploy more than one instance. |
 | The `dev` profile and the tests use an in-memory H2 database. PostgreSQL is an optional `postgres` profile. | Graders and teammates can run the project with only Java, Maven and Node, with no Docker or database setup. The JPA mappings are the same for both databases. |
-| The database schema is created by JPA. Flyway migrations and the PostgreSQL trigger that blocks ledger edits are moved to Phase 5. | The append-only rule is already enforced in code (immutable entity, a repository without update or delete), and the hash chain detects any edit made directly in the database. That last case is covered by a test. Migrations matter once there is a deployed database to upgrade. |
+| The database schema is created by JPA. Flyway migrations and the PostgreSQL trigger that blocks ledger edits were deferred and are listed as future work. | The append-only rule is already enforced in code (immutable entity, a repository without update or delete), and the hash chain detects any edit made directly in the database. That last case is covered by a test. Migrations matter once there is a deployed database to upgrade. |
 | Anomaly thresholds (maximum speed, duplicate window and distance, burst size) are configuration properties instead of constants. | Real speeds differ by product and region, and the demo data needs tight windows. Configuration lets each deployment tune the rules without code changes. |
 | A `NO_ROUTE_POLICY` reason was added as information only. | Without a route policy, route and timing cannot be checked. Reporting this without changing the verdict tells the user why those checks were skipped. |
 | Analytics charts are drawn with Material-UI boxes (`pages/Charts.tsx`) instead of Chart.js or Recharts. | The dashboard needs four simple charts: bars, daily columns and one stacked bar. A charting library would add well over 100 kB to a bundle that is already above Vite's size warning, and our own components label every bar with its number, so values are readable without hovering and easy to test. |
@@ -188,10 +199,13 @@ For a dataset-backed demo or a full Docker Compose run, see the [Olist replay an
 - In-page QR scanning on the consumer page works only in browsers with the built-in `BarcodeDetector` (Chrome, Edge, Android). Elsewhere, users scan the label with the phone camera, which opens the same page.
 - Camera scanning is not covered by automated tests, because jsdom has no camera. The QR link format it relies on is unit-tested in `src/qr.test.ts`.
 - The H2 database in the `dev` profile is in memory, so data created during a session is lost when the backend restarts. The demo data is loaded again on every start.
-- Any signed-in staff user can simulate a scan at any checkpoint. Authenticating real readers with checkpoint credentials is planned for the QA phase.
+- Any signed-in staff user can simulate a scan at any checkpoint. Authenticating real readers with checkpoint credentials is future work.
 - The public endpoint's rate limit is held in memory, so it applies per server instance.
-- The performance targets (verification under 2 seconds, 100 scans per second) have not been load-tested yet. This is planned for the QA phase.
-- TLS is not configured locally. It comes with the deployment setup (Nginx in front of the app) in Phase 5.
+- Performance was measured on one laptop only (398 scans per second; verification p95 55 ms; see the Phase 4 QA document), not on a cloud deployment.
+- The app is not deployed to a cloud host, and TLS is not configured (Phase 4 defect D-03). Docker Compose files for a deployment are in the repository.
+- On a phone-sized screen the Alerts table is wider than the screen and scrolls sideways (D-01).
+- A signed-in user without the right role gets 401 instead of 403 from some endpoints on the live server (D-02).
+- No acceptance testing with outside users was done; the workflows were walked through by the team.
 - The frontend production bundle (about 620 kB) is over Vite's 500 kB warning size. Code-splitting the pages is planned.
 
 ## Team Contributions (Phase 3)
@@ -200,3 +214,10 @@ For a dataset-backed demo or a full Docker Compose run, see the [Olist replay an
 |---|---|---|
 | Tridev Prabhu | **Design:** refactored the verification engine into Strategy rules (`VerificationCheck` and six check classes) and Observer listeners (`VerdictIssued`, `VerdictAlertListener`, `VerificationHistoryRecorder`).<br>**Frontend:** route-policy editor in the Admin Panel (`RoutePolicyEditor`); optional scan time in the Scan Console.<br>**Testing:** `WorkflowIntegrationTest` (route, tampering, recall and wiring workflows); JaCoCo and Vitest coverage in CI; 6 frontend tests; fixed a time-zone-dependent analytics test.<br>**Reports:** reasons column in the product-history report.<br>**Docs:** Phase 3 README. | 4 (16) |
 | Sanjay Gokulakrishanan | **Frontend:** alerts center with status filter, acknowledge and resolve (`Alerts`); analytics dashboard with reusable chart components (`Analytics`, `Charts`); public consumer check page with optional camera QR scanning (`PublicCheck`); printable QR labels per batch (`QrLabels`, `qr.ts`); report downloads for audit reports and product histories (`Reports`, `download()` in `api/client.ts`, `api/reports.ts`, buttons on `Verify`); menu and route wiring for the new pages.<br>**Testing:** 29 frontend tests across 6 new test files; shared test helpers (`test/helpers.tsx`); frontend coverage raised from 63% to 77% of lines.<br>**Docs:** Phase 3 feature status, scope changes and design-pattern rows for the new pages. | 8 (13) |
+
+## Team Contributions (Phase 5)
+
+| Member | Contributions This Phase |
+|---|---|
+| Tridev Prabhu | Presents the architecture, design decisions and testing in the final demo; backend, verification engine and Docker packaging from earlier phases. |
+| Sanjay Gokulakrishanan | Final presentation slides and backup demo video; demo screenshot script (`qa/demo-shots.js`); final README section, known issues and Phase 5 checklist; v1.0.0 release; drives the live demo. |

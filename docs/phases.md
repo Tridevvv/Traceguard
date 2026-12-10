@@ -49,7 +49,11 @@ QA document: [docs/qa/TraceGuard_Phase4_QA_Documentation.pdf](qa/TraceGuard_Phas
 
 ## Phase 5: Deployment and Documentation (Week 10)
 
-- [ ] Dockerize and deploy to the cloud (Nginx + TLS)
-- [ ] User manual, API docs (OpenAPI), final threat model
-- [ ] Demo video and presentation
-- [ ] Final submission
+Slides: [docs/presentation/TraceGuard_Phase5_Final_Demo.pdf](presentation/TraceGuard_Phase5_Final_Demo.pdf). Release: [v1.0.0](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) (with the backup demo video).
+
+- [x] Dockerize (`compose.deploy.yml`, see [olist-replay.md](olist-replay.md))
+- [ ] Deploy to the cloud behind Nginx with TLS (not done; the demo runs locally)
+- [x] User guide (README setup and primary use case) and API docs (Swagger UI at `/swagger-ui.html`)
+- [ ] Final threat model update (Phase 1 [threat-model.md](threat-model.md) is unchanged)
+- [x] Demo video and presentation
+- [x] Final submission: README complete, release `v1.0.0` tagged on `main`
