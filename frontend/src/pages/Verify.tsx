@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Alert, Button, Paper, Stack, TextField, Typography } from '@mui/material'
+import { Alert, Button, Paper, Stack, TextField } from '@mui/material'
 import { Link as RouterLink, useNavigate, useParams } from 'react-router-dom'
 import { api, download } from '../api/client'
 import { useAuth } from '../auth/useAuth'
@@ -7,7 +7,9 @@ import type { Checkpoint, Role, ScanEventView, Verdict } from '../types'
 import { useAction } from '../useAction'
 import { tagReportPath } from '../api/reports'
 import { EventTimeline } from './EventTimeline'
+import { Journey } from './Journey'
 import { VerdictPanel } from './VerdictPanel'
+import { PageHeader } from '../ui/PageHeader'
 
 /** Roles the server lets export a product-history report (a manufacturer only for its own tags). */
 const REPORT_ROLES: Role[] = ['ADMIN', 'AUDITOR', 'MANUFACTURER']
@@ -54,7 +56,7 @@ export function Verify() {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }}>Verify a Tag</Typography>
+      <PageHeader path="/verify" />
       <Paper component="form" onSubmit={submit} sx={{ p: 3 }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <TextField fullWidth label="Tag ID" value={input} onChange={(e) => setInput(e.target.value)} />
@@ -93,6 +95,7 @@ export function Verify() {
           </Button>
         </Stack>
       )}
+      {current && current.verdict.timeline.length > 0 && <Journey verdict={current.verdict} />}
       {current && current.events.length > 0 && <EventTimeline events={current.events} checkpoints={current.checkpoints} />}
     </Stack>
   )

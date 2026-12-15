@@ -4,6 +4,7 @@ import { api } from '../api/client'
 import type { Checkpoint, EventType, ScanEventView } from '../types'
 import { useAction } from '../useAction'
 import { EventTimeline } from './EventTimeline'
+import { PageHeader } from '../ui/PageHeader'
 
 const EVENT_TYPES: EventType[] = ['REGISTERED', 'RECEIVED', 'IN_TRANSIT', 'DELIVERED']
 
@@ -41,7 +42,7 @@ export function ScanConsole() {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }}>Scan Console</Typography>
+      <PageHeader path="/scan" />
       <Typography color="text.secondary">Simulates an RFID reader at a checkpoint. Each scan becomes a signed event linked to the previous one.</Typography>
       {(loadError || scan.error) && <Alert severity="error">{loadError ?? scan.error}</Alert>}
       {lastSeq !== null && !scan.error && <Alert severity="success">Scan recorded as event #{lastSeq}.</Alert>}

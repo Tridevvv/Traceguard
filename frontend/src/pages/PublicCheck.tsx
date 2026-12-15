@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import {
-  Alert, Button, List, ListItem, ListItemText, Paper, Stack, TextField, Typography,
-} from '@mui/material'
+import { Alert, Box, Button, LinearProgress, Paper, Stack, TextField, Typography } from '@mui/material'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ApiError, api } from '../api/client'
 import { tagFromScan } from '../qr'
 import type { Verdict } from '../types'
 import { useAction } from '../useAction'
+import { MONO } from '../theme'
+import { QrIcon } from '../ui/icons'
+import { Journey } from './Journey'
 import { VerdictPanel } from './VerdictPanel'
 
 /** Minimal typing for the browser's built-in barcode reader (Chrome, Edge and Android; not in every browser). */
@@ -92,19 +93,22 @@ export function PublicCheck() {
   }
 
   return (
-    <Stack spacing={3} sx={{ maxWidth: 820, mx: 'auto' }}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }}>Check a product</Typography>
-      <Typography color="text.secondary">
-        Enter the tag ID printed on the label, or scan its QR code. No account is needed.
-      </Typography>
-      <Paper component="form" onSubmit={submit} sx={{ p: 3 }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-          <TextField fullWidth label="Tag ID" value={input} onChange={(e) => setInput(e.target.value)} />
-          <Button type="submit" variant="contained" disabled={!input.trim() || busy}>
+    <Stack spacing={3} sx={{ maxWidth: 860, mx: 'auto' }}>
+      <Box>
+        <Typography variant="h4" component="h1">Check a product</Typography>
+        <Typography color="text.secondary" sx={{ mt: 0.5 }}>
+          Enter the tag ID printed on the label, or scan its QR code. No account is needed.
+        </Typography>
+      </Box>
+      <Paper component="form" onSubmit={submit} sx={{ p: { xs: 2, sm: 2.5 } }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+          <TextField fullWidth label="Tag ID" value={input} onChange={(e) => setInput(e.target.value)}
+            slotProps={{ htmlInput: { style: { fontFamily: MONO } } }} />
+          <Button type="submit" variant="contained" size="large" disabled={!input.trim() || busy} sx={{ px: 4 }}>
             {busy ? 'Checking…' : 'Check'}
           </Button>
           {barcodeDetector() && (
-            <Button variant="outlined" onClick={() => { setScanError(null); setScanning((s) => !s) }}>
+            <Button variant="outlined" size="large" startIcon={<QrIcon size={18} />} onClick={() => { setScanError(null); setScanning((s) => !s) }}>
               {scanning ? 'Stop camera' : 'Scan QR'}
             </Button>
           )}
@@ -113,7 +117,7 @@ export function PublicCheck() {
           <video ref={videoRef} muted playsInline aria-label="Camera preview" style={{ width: '100%', maxWidth: 420, marginTop: 16, borderRadius: 8 }} />
         )}
         {!barcodeDetector() && (
-          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+          <Typography variant="body2" color="text.secondary" sx={{ display: 'block', mt: 1.25 }}>
             Tip: point your phone’s camera at the QR label; it opens this page for that tag.
           </Typography>
         )}
@@ -121,22 +125,9 @@ export function PublicCheck() {
 
       {scanError && <Alert severity="warning">{scanError}</Alert>}
       {error && <Alert severity="error">{error}</Alert>}
+      {busy && !current && <LinearProgress aria-label="Checking the tag" sx={{ borderRadius: 1 }} />}
       {current && <VerdictPanel verdict={current} />}
-      {current && current.timeline.length > 0 && (
-        <Paper sx={{ p: 3 }}>
-          <Typography variant="h6">Journey</Typography>
-          <List dense>
-            {current.timeline.map((t) => (
-              <ListItem key={t.seq} disableGutters>
-                <ListItemText
-                  primary={`${t.eventType} at ${t.checkpointName}, ${t.locationName}`}
-                  secondary={new Date(t.occurredAt).toLocaleString()}
-                />
-              </ListItem>
-            ))}
-          </List>
-        </Paper>
-      )}
+      {current && current.timeline.length > 0 && <Journey verdict={current} />}
     </Stack>
   )
 }
