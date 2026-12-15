@@ -18,7 +18,7 @@ TraceGuard is a web application that tracks products from manufacturer to consum
 | Final release | [v1.0.0](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) (tag `v1.0.0` on `main`) |
 | Presentation slides | [docs/presentation/TraceGuard_Phase5_Final_Demo.pdf](docs/presentation/TraceGuard_Phase5_Final_Demo.pdf) |
 | Backup demo video | `TraceGuard_Demo.mp4`, attached to the [v1.0.0 release](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) |
-| Live application | Not hosted. The app runs locally with the two commands in [Setup and Run](#setup-and-run), or with Docker Compose as described in the [deployment guide](docs/olist-replay.md). |
+| Live application | https://traceguard-q20q.onrender.com (free Render instance: the first visit after 15 idle minutes takes about a minute to wake up, and the demo data resets on each restart). Try the consumer check at [/check/TG-DEMO-CLONED](https://traceguard-q20q.onrender.com/check/TG-DEMO-CLONED); staff sign-in uses the demo accounts in [Setup and Run](#setup-and-run). See [Hosted demo](#hosted-demo-single-container). |
 
 The live demo follows the [primary use case](#setup-and-run) below: a consumer checks a cloned tag, a manufacturer issues and scans a new tag, and the verification page shows AUTHENTIC, SUSPECT and COUNTERFEIT verdicts, followed by alerts, analytics and reports.
 
@@ -213,7 +213,7 @@ To host it on [Render](https://render.com), create a **Blueprint** from this rep
 - Any signed-in staff user can simulate a scan at any checkpoint. Authenticating real readers with checkpoint credentials is future work.
 - The public endpoint's rate limit is held in memory, so it applies per server instance.
 - Performance was measured on one laptop only (398 scans per second; verification p95 55 ms; see the Phase 4 QA document), not on a cloud deployment.
-- The app is not deployed to a cloud host, and TLS is not configured (Phase 4 defect D-03). Docker Compose files for a deployment are in the repository.
+- The hosted demo at https://traceguard-q20q.onrender.com runs on Render's free tier with HTTPS, which resolves Phase 4 defect D-03 (no TLS) for the hosted instance. It uses the in-memory demo database, so data resets on restart and the service sleeps when idle. A production setup would use the PostgreSQL deployment in `compose.deploy.yml`.
 - On a phone-sized screen the Alerts table is wider than the screen and scrolls sideways (D-01).
 - A signed-in user without the right role gets 401 instead of 403 from some endpoints on the live server (D-02).
 - No acceptance testing with outside users was done; the workflows were walked through by the team.
