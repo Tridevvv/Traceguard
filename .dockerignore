@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/dist
+**/coverage
+**/target
+**/keystore
+**/.env
+**/.env.*
+docs
+qa
+database
+scripts

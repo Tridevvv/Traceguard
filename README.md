@@ -105,6 +105,17 @@ These passwords exist only in the local dev profile. Outside `dev`, set `TRACEGU
 
 For a dataset-backed demo or a full Docker Compose run, see the [Olist replay and deployment guide](docs/olist-replay.md).
 
+### Hosted demo (single container)
+
+The root [`Dockerfile`](Dockerfile) builds the React app into the Spring Boot jar, so one container serves both the pages and `/api` from the same address. It runs the `dev` profile with the in-memory demo data, which resets whenever the container restarts.
+
+```bash
+docker build -t traceguard .
+docker run --rm -p 8080:8080 -e SPRING_PROFILES_ACTIVE=dev traceguard   # open http://localhost:8080
+```
+
+To host it on [Render](https://render.com), create a **Blueprint** from this repository. [`render.yaml`](render.yaml) defines one free web service, and Render generates the JWT secret. Set `TRACEGUARD_BOOTSTRAP_ADMIN_PASSWORD` in the Render dashboard so the hosted admin password differs from the one in this README; the demo user accounts keep the passwords listed above. A free service sleeps after 15 minutes without traffic, so the first request after a pause takes about a minute.
+
 ## Feature Status
 
 | Functional Requirement (from Phase 1) | Status | Where to Find It |
