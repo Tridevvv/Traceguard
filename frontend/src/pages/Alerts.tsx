@@ -8,6 +8,7 @@ import { useAuth } from '../auth/useAuth'
 import type { AlertItem, AlertSeverity, AlertStatus } from '../types'
 import { useAction } from '../useAction'
 import { sortAlerts } from './alertOrder'
+import { PageHeader } from '../ui/PageHeader'
 
 type Filter = AlertStatus | 'ALL'
 
@@ -55,7 +56,7 @@ export function Alerts() {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }}>Alerts</Typography>
+      <PageHeader path="/alerts" />
       <Typography color="text.secondary">
         Every SUSPECT or COUNTERFEIT finding raises one alert per reason. High-severity alerts are also emailed when
         SMTP is configured.{!canManage && ' Your role has read-only access.'}
@@ -82,11 +83,11 @@ export function Alerts() {
             {alerts.map((a) => (
               <TableRow key={a.id}>
                 <TableCell><Chip size="small" label={a.severity} color={SEVERITY_COLOR[a.severity]} /></TableCell>
-                <TableCell sx={{ fontFamily: 'monospace' }}>{a.code}</TableCell>
-                <TableCell>
+                <TableCell sx={{ fontFamily: '"JetBrains Mono", monospace', fontSize: '0.8rem' }}>{a.code}</TableCell>
+                <TableCell sx={{ whiteSpace: 'nowrap', fontFamily: '"JetBrains Mono", monospace', fontSize: '0.8rem' }}>
                   <Link component={RouterLink} to={`/verify/${encodeURIComponent(a.tagId)}`}>{a.tagId}</Link>
                 </TableCell>
-                <TableCell>{a.message}</TableCell>
+                <TableCell sx={{ minWidth: 260 }}>{a.message}</TableCell>
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>{new Date(a.createdAt).toLocaleString()}</TableCell>
                 <TableCell>{a.status}</TableCell>
                 {canManage && (

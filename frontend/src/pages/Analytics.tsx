@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Alert, Box, MenuItem, Stack, TextField, Typography } from '@mui/material'
+import { Alert, Box, MenuItem, Stack, TextField } from '@mui/material'
 import { api } from '../api/client'
 import { useAuth } from '../auth/useAuth'
 import type { AlertsReport, AnalyticsSummary, CheckpointActivity, DailyCount } from '../types'
 import { useAction } from '../useAction'
 import { BarList, ChartCard, DailyColumns, StackedBar, StatCard } from './Charts'
+import { PageHeader } from '../ui/PageHeader'
 
 const PERIODS = [7, 30, 90]
 
@@ -44,17 +45,14 @@ export function Analytics() {
 
   return (
     <Stack spacing={3}>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}>
-        <Box>
-          <Typography variant="h4" sx={{ fontWeight: 700 }}>Analytics</Typography>
-          <Typography color="text.secondary">
-            {user?.role === 'MANUFACTURER' ? 'Your organization’s products only.' : 'All products in the system.'}
-          </Typography>
-        </Box>
+      <PageHeader
+        path="/analytics"
+        subtitle={user?.role === 'MANUFACTURER' ? 'Your organization’s products only.' : 'All products in the system.'}
+      >
         <TextField select size="small" label="Period" value={days} onChange={(e) => setDays(Number(e.target.value))} sx={{ width: 160 }}>
           {PERIODS.map((p) => <MenuItem key={p} value={p}>Last {p} days</MenuItem>)}
         </TextField>
-      </Stack>
+      </PageHeader>
       {error && <Alert severity="error">{error}</Alert>}
 
       {data && v && (

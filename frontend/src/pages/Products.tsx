@@ -7,6 +7,7 @@ import { api } from '../api/client'
 import { useAuth } from '../auth/useAuth'
 import type { Batch, Product, TagsResponse } from '../types'
 import { useAction } from '../useAction'
+import { PageHeader } from '../ui/PageHeader'
 
 export function Products() {
   const { user } = useAuth()
@@ -68,7 +69,7 @@ export function Products() {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }}>Product Registry</Typography>
+      <PageHeader path="/products" />
       {(listError || create.error) && <Alert severity="error">{listError ?? create.error}</Alert>}
 
       <Paper component="form" onSubmit={addProduct} sx={{ p: 3 }}>

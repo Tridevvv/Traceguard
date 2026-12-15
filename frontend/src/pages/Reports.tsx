@@ -4,6 +4,7 @@ import { download } from '../api/client'
 import { auditReportPath, isoDay, tagReportPath, type ReportFormat as Format } from '../api/reports'
 import { useAuth } from '../auth/useAuth'
 import { useAction } from '../useAction'
+import { PageHeader } from '../ui/PageHeader'
 
 /** Keeps "Download CSV/PDF" on one line next to a full-width field. */
 const NO_WRAP_BUTTONS = { '& .MuiButton-root': { whiteSpace: 'nowrap', flexShrink: 0 } }
@@ -46,7 +47,7 @@ export function Reports() {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }}>Reports</Typography>
+      <PageHeader path="/reports" />
       {error && <Alert severity="error">{error}</Alert>}
       {saved && <Alert severity="success">Downloaded {saved}</Alert>}
 

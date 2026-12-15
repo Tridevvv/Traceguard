@@ -4,6 +4,7 @@ import { api } from '../api/client'
 import type { Checkpoint, Organization, OrgType, Role } from '../types'
 import { useAction } from '../useAction'
 import { RoutePolicyEditor } from './RoutePolicyEditor'
+import { PageHeader } from '../ui/PageHeader'
 
 const ORG_TYPES: OrgType[] = ['MANUFACTURER', 'DISTRIBUTOR', 'RETAILER', 'OTHER']
 const ROLES: Role[] = ['ADMIN', 'MANUFACTURER', 'DISTRIBUTOR', 'RETAILER', 'AUDITOR']
@@ -75,7 +76,7 @@ export function Admin() {
 
   return (
     <Stack spacing={3}>
-      <Typography variant="h4" sx={{ fontWeight: 700 }}>Admin Panel</Typography>
+      <PageHeader path="/admin" />
       {act.error && <Alert severity="error">{act.error}</Alert>}
       {message && !act.error && <Alert severity="success" onClose={() => setMessage(null)}>{message}</Alert>}
 
