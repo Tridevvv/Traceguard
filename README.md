@@ -16,7 +16,7 @@ TraceGuard is a web application that tracks products from manufacturer to consum
 | Item | Link |
 |---|---|
 | Final release | [v1.0.0](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) (tag `v1.0.0` on `main`) |
-| Presentation slides | [docs/presentation/TraceGuard_Phase5_Final_Demo.pdf](docs/presentation/TraceGuard_Phase5_Final_Demo.pdf) |
+| Presentation slides | [docs/presentation/TraceGuard_Final_Presentation.pdf](docs/presentation/TraceGuard_Final_Presentation.pdf) |
 | Backup demo video | `TraceGuard_Demo.mp4`, attached to the [v1.0.0 release](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) |
 | Live application | https://traceguard-q20q.onrender.com (free Render instance: the first visit after 15 idle minutes takes about a minute to wake up, and the demo data resets on each restart). Try the consumer check at [/check/TG-DEMO-CLONED](https://traceguard-q20q.onrender.com/check/TG-DEMO-CLONED); staff sign-in uses the demo accounts in [Setup and Run](#setup-and-run). See [Hosted demo](#hosted-demo-single-container). |
 
