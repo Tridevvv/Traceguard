@@ -49,7 +49,7 @@ QA document: [docs/qa/TraceGuard_Phase4_QA_Documentation.pdf](qa/TraceGuard_Phas
 
 ## Phase 5: Deployment and Documentation (Week 10)
 
-Slides: [docs/presentation/TraceGuard_Phase5_Final_Demo.pdf](presentation/TraceGuard_Phase5_Final_Demo.pdf). Release: [v1.0.0](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) (with the backup demo video).
+Slides: [docs/presentation/TraceGuard_Final_Presentation.pdf](presentation/TraceGuard_Final_Presentation.pdf). Release: [v1.0.0](https://github.com/Tridevvv/Traceguard/releases/tag/v1.0.0) (with the backup demo video).
 
 - [x] Dockerize (`compose.deploy.yml`, see [olist-replay.md](olist-replay.md))
 - [ ] Deploy to the cloud behind Nginx with TLS (not done; the demo runs locally)
